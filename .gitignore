@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# PyCharm
+.idea/
+
+# VSCode
+.vscode/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Ruff
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# Environment variables
+.env
+.env.local
+*.env
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Docker
+*.tar
+*.gz
+
+# Project-specific
+
+# LLM RAG QA
+llm-rag-qa/chroma_db/
+llm-rag-qa/.chroma_db/
+llm-rag-qa/mlruns/
+
+# MLOps Pipeline
+mlops-mini-pipeline/models/*.pkl
+mlops-mini-pipeline/models/*.json
+mlops-mini-pipeline/models/*.joblib
+mlops-mini-pipeline/mlruns/
+mlops-mini-pipeline/mlflow.db
+mlops-mini-pipeline/confusion_matrix.png
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Temporary files
+*.tmp
+tmp/
+temp/

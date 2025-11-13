@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.9.2
+    container_name: mlops-mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    container_name: mlops-trainer
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - MLFLOW_EXPERIMENT_NAME=${MLFLOW_EXPERIMENT_NAME:-bug-severity-classifier}
+      - MODEL_TYPE=${MODEL_TYPE:-lightgbm}
+      - RANDOM_SEED=${RANDOM_SEED:-42}
+      - MIN_AUC_THRESHOLD=${MIN_AUC_THRESHOLD:-0.80}
+      - DATA_PATH=data/sample_data.csv
+      - MODEL_PATH=models/
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+      - mlflow-data:/mlflow
+    depends_on:
+      - mlflow
+    networks:
+      - mlops-network
+    # Run once then exit
+    command: python src/train.py
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: mlops-api
+    ports:
+      - "8001:8001"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - MODEL_PATH=models/
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./models:/app/models
+    depends_on:
+      - mlflow
+    networks:
+      - mlops-network
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:
+    driver: local
+
+networks:
+  mlops-network:
+    driver: bridge
